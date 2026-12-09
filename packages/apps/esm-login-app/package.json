@@ -1,6 +1,6 @@
 {
   "name": "@bwongo-digital-solutions/esm-login-app",
-  "version": "11.0.0-eron.0",
+  "version": "11.0.0-eron.1",
   "license": "MPL-2.0",
   "description": "The login microfrontend for the OpenMRS SPA",
   "browser": "dist/openmrs-esm-login-app.js",
