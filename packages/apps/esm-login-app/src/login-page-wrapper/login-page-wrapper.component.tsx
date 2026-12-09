@@ -22,7 +22,8 @@ const LoginPageWrapper: React.FC<LoginPageWrapperProps> = ({
   showFooter = true,
 }) => {
   const { t } = useTranslation();
-  const { announcements = [], background = { image: '', color: '' } } = useConfig<ConfigSchema>();
+  const { announcements = [], background = { image: '', color: '' }, footer } = useConfig<ConfigSchema>();
+  const clinicHisLogo = footer?.additionalLogos?.[0];
 
   const containerClassName = classnames(styles.container, {
     [styles.containerWithImage]: !!background.image,
@@ -59,12 +60,11 @@ const LoginPageWrapper: React.FC<LoginPageWrapperProps> = ({
       <div className={styles.content}>
         <section className={styles.welcomePanel} aria-label={t('clinicHISIntroduction', 'ClinicHIS introduction')}>
           <div className={styles.welcomeBrand}>
-            <span className={styles.brandMark} aria-hidden="true">
-              <svg viewBox="0 0 48 48" role="presentation">
-                <path d="M19 7h10v12h12v10H29v12H19V29H7V19h12z" />
-              </svg>
-            </span>
-            <span className={styles.brandName}>ClinicHIS</span>
+            <img
+              className={styles.brandLogo}
+              src={clinicHisLogo?.src}
+              alt={clinicHisLogo?.alt || 'ClinicHIS'}
+            />
           </div>
 
           <div className={styles.welcomeCopy}>
