@@ -94,9 +94,6 @@ const LoginPageWrapper: React.FC<LoginPageWrapperProps> = ({
               <span>{t('patientCentredCare', 'Patient-centred care')}</span>
             </div>
           </div>
-
-          <div className={styles.decorativeOrb} aria-hidden="true" />
-          <div className={styles.decorativeRing} aria-hidden="true" />
         </section>
 
         <section className={styles.loginColumn} aria-label={t('signIn', 'Sign in')}>
