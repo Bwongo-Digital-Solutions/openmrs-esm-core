@@ -34,8 +34,14 @@ const Footer: React.FC = () => {
         ))}
       </div>
       <div className={styles.contactContainer}>
-        <a href="tel:+256775874454">0775-874-454</a>
-        <a href="mailto:tmkmart@gmail.com">tmkmart@gmail.com</a>
+        <div className={styles.contactItem}>
+          <span className={styles.contactLabel}>{t('phone', 'Phone')}</span>
+          <a href="tel:+256775874454">0775-874-454</a>
+        </div>
+        <div className={styles.contactItem}>
+          <span className={styles.contactLabel}>{t('email', 'Email')}</span>
+          <a href="mailto:tmkmart@gmail.com">tmkmart@gmail.com</a>
+        </div>
       </div>
     </footer>
   );
