@@ -1,77 +1,115 @@
-@use '@carbon/colors';
 @use '@carbon/layout';
 
 .footer {
   box-sizing: border-box;
-  position: absolute;
+  position: relative;
   z-index: 3;
-  bottom: 0;
-  left: 0;
   display: flex;
+  flex: 0 0 auto;
   width: 100%;
-  min-height: 4.5rem;
+  min-height: 4.75rem;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: layout.$spacing-04 layout.$spacing-07;
-  padding: layout.$spacing-04 clamp(1rem, 4vw, 3rem);
-  border-top: 1px solid rgba(226, 232, 240, 0.9);
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 -8px 24px rgba(20, 50, 80, 0.05);
+  gap: layout.$spacing-05 layout.$spacing-07;
+  margin-top: clamp(1rem, 2vh, 1.5rem);
+  padding: layout.$spacing-04 clamp(1rem, 3vw, 2rem);
+  border-top: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.98);
 }
 
 .poweredByContainer,
 .contactContainer {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+}
+
+.poweredByContainer {
   gap: layout.$spacing-03;
+  min-width: 0;
 }
 
 .poweredByText {
   color: #64748b;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
+  white-space: nowrap;
 }
 
 .clinicName {
   color: #0b3c49;
   font-size: 0.95rem;
+  font-weight: 700;
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .poweredByLogo {
   display: block;
   width: auto;
   max-width: 7.5rem;
-  height: 2rem;
+  height: 1.85rem;
+  margin-left: layout.$spacing-02;
   object-fit: contain;
 }
 
 .contactContainer {
-  gap: layout.$spacing-06;
+  justify-content: flex-end;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
 
-  a {
-    color: #31536a;
-    font-size: 0.82rem;
-    text-decoration: none;
-    white-space: nowrap;
+.contactItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+}
 
-    &:hover {
-      color: #1976d2;
-      text-decoration: underline;
-    }
+.contactLabel {
+  color: #94a3b8;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.contactContainer a {
+  color: #31536a;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    color: #1976d2;
+    text-decoration: underline;
+  }
+}
+
+@media (max-width: 900px) {
+  .footer {
+    justify-content: space-between;
+    flex-wrap: wrap;
   }
 }
 
 @media (max-width: 640px) {
   .footer {
-    position: relative;
     justify-content: center;
-    padding: layout.$spacing-04 layout.$spacing-05;
+    gap: layout.$spacing-05;
+    padding: layout.$spacing-05;
   }
 
   .poweredByContainer,
   .contactContainer {
     justify-content: center;
+  }
+
+  .contactContainer {
+    flex-wrap: wrap;
+    gap: layout.$spacing-05 layout.$spacing-07;
+  }
+
+  .contactItem {
+    align-items: center;
   }
 }
