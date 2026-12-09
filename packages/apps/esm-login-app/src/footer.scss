@@ -2,112 +2,76 @@
 @use '@carbon/layout';
 
 .footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: layout.$spacing-05;
+  box-sizing: border-box;
   position: absolute;
+  z-index: 3;
   bottom: 0;
-  flex-wrap: wrap;
-  gap: layout.$spacing-05;
+  left: 0;
+  display: flex;
   width: 100%;
-}
-
-.logosContainer {
-  display: flex;
-  max-height: layout.$spacing-07;
-  justify-content: flex-end;
-  flex-direction: row;
-  gap: layout.$spacing-03;
-  filter: grayscale(100%);
-  opacity: 80%;
-}
-
-@media only screen and (max-width: 1024px) {
-  .footer {
-    flex-direction: row;
-    justify-content: center;
-    padding: layout.$spacing-05;
-  }
-
-  .poweredByTile {
-    padding: layout.$spacing-05 layout.$spacing-03;
-    font-size: layout.$spacing-04;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .logosContainer {
-    justify-content: center;
-    gap: layout.$spacing-04;
-  }
-}
-
-@media only screen and (max-width: 480px) {
-  .footer {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: layout.$spacing-03;
-    padding: layout.$spacing-05;
-  }
-
-  .poweredByTile {
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    padding: 1.25rem layout.$spacing-05;
-    font-size: layout.$spacing-04;
-    height: auto;
-    max-width: 100%;
-    border-radius: layout.$spacing-04;
-  }
-
-  .poweredBySubtext {
-    display: none;
-  }
-}
-
-.poweredByTile {
-  display: flex;
-  text-align: left;
-  max-width: fit-content;
-  min-height: fit-content;
-  font-size: smaller;
-  background-color: colors.$white;
-  padding: layout.$spacing-03 layout.$spacing-05;
-  border: 1px solid colors.$gray-20;
-  border-radius: layout.$spacing-04;
-  flex-wrap: wrap;
-}
-
-.poweredByContainer {
-  display: flex;
-  height: layout.$spacing-06;
+  min-height: 4.5rem;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: layout.$spacing-04 layout.$spacing-07;
+  padding: layout.$spacing-04 clamp(1rem, 4vw, 3rem);
+  border-top: 1px solid rgba(226, 232, 240, 0.9);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 -8px 24px rgba(20, 50, 80, 0.05);
+}
+
+.poweredByContainer,
+.contactContainer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: layout.$spacing-03;
+}
+
+.poweredByText {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.clinicName {
+  color: #0b3c49;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
 }
 
 .poweredByLogo {
-  height: layout.$spacing-07;
-  width: auto;
-  max-width: layout.$spacing-12;
-  border-collapse: collapse;
-  padding: 0;
-  object-fit: contain;
   display: block;
-  flex-shrink: 0;
+  width: auto;
+  max-width: 7.5rem;
+  height: 2rem;
+  object-fit: contain;
 }
 
-.poweredByLogo + .poweredByText {
-  margin-left: layout.$spacing-02;
+.contactContainer {
+  gap: layout.$spacing-06;
+
+  a {
+    color: #31536a;
+    font-size: 0.82rem;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      color: #1976d2;
+      text-decoration: underline;
+    }
+  }
 }
 
-.learnMoreButton {
-  display: flex;
-  align-items: center;
+@media (max-width: 640px) {
+  .footer {
+    position: relative;
+    justify-content: center;
+    padding: layout.$spacing-04 layout.$spacing-05;
+  }
 
-  svg {
-    fill: colors.$blue-60;
+  .poweredByContainer,
+  .contactContainer {
+    justify-content: center;
   }
 }
