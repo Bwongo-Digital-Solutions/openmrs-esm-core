@@ -1,7 +1,6 @@
 import React, { useCallback } from 'react';
-import { Link, Tile } from '@carbon/react';
 import { useTranslation } from 'react-i18next';
-import { useConfig, ArrowRightIcon } from '@openmrs/esm-framework';
+import { useConfig } from '@openmrs/esm-framework';
 import { type ConfigSchema } from './config-schema';
 import styles from './footer.scss';
 
@@ -16,36 +15,17 @@ const Footer: React.FC = () => {
   const logos: Logo[] = config.footer.additionalLogos || [];
 
   const handleImageLoadError = useCallback((error: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    console.error('Failed to load image', error);
+    console.error('Failed to load ClinicHIS footer logo', error);
   }, []);
 
   return (
-    <div className={styles.footer}>
-      <Tile className={styles.poweredByTile}>
-        <div className={styles.poweredByContainer}>
-          <span className={styles.poweredByText}>{t('builtWith', 'Built with')}</span>
-          <svg aria-label={t('openmrsLogo', 'OpenMRS Logo')} className={styles.poweredByLogo} role="img">
-            <use href="#omrs-logo-full-color"></use>
-          </svg>
-          <span className={`${styles.poweredByText} ${styles.poweredBySubtext}`}>
-            {t('poweredBySubtext', 'An open-source medical record system and global community')}
-          </span>
-          <Link
-            className={styles.learnMoreButton}
-            href="https://openmrs.org"
-            rel="noopener noreferrer"
-            renderIcon={() => <ArrowRightIcon size={16} aria-label="Arrow right icon" />}
-            target="_blank"
-          >
-            {t('learnMore', 'Learn more')}
-          </Link>
-        </div>
-      </Tile>
-
-      <div className={styles.logosContainer}>
+    <footer className={styles.footer} aria-label={t('clinicHISFooter', 'ClinicHIS contact information')}>
+      <div className={styles.poweredByContainer}>
+        <span className={styles.poweredByText}>{t('poweredBy', 'Powered by:')}</span>
+        <strong className={styles.clinicName}>ClinicHIS</strong>
         {logos.map((logo) => (
           <img
-            alt={logo.alt ? t(logo.alt) : t('footerlogo', 'Footer Logo')}
+            alt={logo.alt ? t(logo.alt) : 'ClinicHIS logo'}
             className={styles.poweredByLogo}
             key={logo.src}
             onError={handleImageLoadError}
@@ -53,7 +33,11 @@ const Footer: React.FC = () => {
           />
         ))}
       </div>
-    </div>
+      <div className={styles.contactContainer}>
+        <a href="tel:+256775874454">0775-874-454</a>
+        <a href="mailto:tmkmart@gmail.com">tmkmart@gmail.com</a>
+      </div>
+    </footer>
   );
 };
 

@@ -2,17 +2,18 @@
 @use '@carbon/type';
 @use '@openmrs/esm-styleguide/src/vars' as *;
 
-.center {
-  text-align: center;
-}
-
 .container {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   position: relative;
   min-height: calc(100vh - var(--omrs-navbar-height));
+  padding: layout.$spacing-09 layout.$spacing-07 6rem;
+  overflow: hidden;
+  background: #f4f7fb;
+  color: #172b4d;
 }
 
 .containerWithImage {
@@ -25,29 +26,287 @@
   background-color: var(--login-bg-color);
 }
 
+.content {
+  width: min(100%, 1200px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(360px, 440px);
+  align-items: stretch;
+  gap: clamp(2rem, 5vw, 5rem);
+  margin: auto;
+  padding: layout.$spacing-07 0;
+}
+
+.welcomePanel {
+  min-height: 570px;
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(2rem, 4vw, 4rem);
+  border-radius: 1.5rem;
+  color: #fff;
+  background-image: linear-gradient(115deg, rgba(5, 35, 49, 0.88) 0%, rgba(8, 57, 76, 0.72) 55%, rgba(25, 118, 210, 0.42) 100%), url('./clinichis-login-background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 24px 60px rgba(11, 60, 73, 0.18);
+}
+
+.welcomeBrand,
+.welcomeCopy,
+.welcomeHighlights {
+  position: relative;
+  z-index: 1;
+}
+
+.welcomeBrand {
+  display: flex;
+  align-items: center;
+  gap: layout.$spacing-03;
+}
+
+.brandMark {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  svg {
+    width: 1.65rem;
+    height: 1.65rem;
+    fill: #fff;
+  }
+}
+
+.brandName {
+  @include type.type-style('heading-03');
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.welcomeCopy {
+  max-width: 35rem;
+  margin: auto 0;
+  padding: 3.5rem 0 2.5rem;
+}
+
+.welcomeEyebrow {
+  @include type.type-style('label-01');
+  margin: 0 0 layout.$spacing-05;
+  color: #b9e5ff;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.welcomeTitle {
+  @include type.type-style('productive-heading-05');
+  max-width: 12ch;
+  margin: 0 0 layout.$spacing-05;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.welcomeDescription {
+  @include type.type-style('body-compact-02');
+  max-width: 34rem;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.7;
+}
+
+.welcomeHighlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: layout.$spacing-05 layout.$spacing-07;
+}
+
+.highlightItem {
+  display: flex;
+  align-items: center;
+  gap: layout.$spacing-03;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.875rem;
+}
+
+.highlightIcon {
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  color: #0b3c49;
+  background: #b9e5ff;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.decorativeOrb,
+.decorativeRing {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.decorativeOrb {
+  width: 28rem;
+  height: 28rem;
+  right: -13rem;
+  top: -13rem;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.decorativeRing {
+  width: 35rem;
+  height: 35rem;
+  right: -19rem;
+  bottom: -21rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 0 2.5rem rgba(255, 255, 255, 0.035), 0 0 0 5rem rgba(255, 255, 255, 0.025);
+}
+
+.loginColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.loginCard {
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(2rem, 4vw, 3rem);
+  border: 1px solid #e2e8f0;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 20px 55px rgba(20, 50, 80, 0.09);
+}
+
+.center {
+  text-align: center;
+
+  img,
+  svg {
+    margin-bottom: 0;
+    max-height: 4.25rem;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+}
+
+.loginHeading {
+  margin: layout.$spacing-05 0 layout.$spacing-07;
+  text-align: left;
+
+  h2 {
+    @include type.type-style('productive-heading-03');
+    margin: 0 0 layout.$spacing-03;
+    color: #172b4d;
+    font-weight: 600;
+  }
+
+  p {
+    @include type.type-style('body-compact-01');
+    margin: 0;
+    color: #64748b;
+  }
+}
+
+.errorMessage {
+  width: 100%;
+  margin-bottom: layout.$spacing-05;
+}
+
+.loginSecurityNote {
+  @include type.type-style('legal-01');
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: layout.$spacing-03;
+  margin: layout.$spacing-05 0 0;
+  color: #64748b;
+
+  span {
+    color: #16835d;
+    font-size: 0.55rem;
+  }
+}
+
 .announcements {
-  width: 23rem;
-  margin-bottom: layout.$spacing-07;
+  width: min(100%, 440px);
+  margin: 0 auto layout.$spacing-05;
   display: flex;
   flex-direction: column;
   gap: layout.$spacing-03;
 }
 
-.loginCard {
-  border: 1px solid $ui-03;
-  background-color: $ui-02;
-  width: 23rem;
-  padding: layout.$spacing-08;
-  padding-bottom: layout.$spacing-06;
-  border-radius: layout.$spacing-03;
-  position: relative;
-  min-height: fit-content;
+@media (max-width: 900px) {
+  .container {
+    padding: layout.$spacing-07 layout.$spacing-05 7rem;
+  }
+
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 540px;
+    gap: layout.$spacing-07;
+  }
+
+  .welcomePanel {
+    min-height: 360px;
+    padding: layout.$spacing-07;
+  }
+
+  .welcomeCopy {
+    padding: layout.$spacing-09 0;
+  }
+
+  .welcomeTitle {
+    max-width: 18ch;
+    @include type.type-style('productive-heading-04');
+  }
+
+  .welcomeHighlights {
+    gap: layout.$spacing-03 layout.$spacing-05;
+  }
 }
 
-.errorMessage {
-  width: 23rem;
-  margin-bottom: layout.$spacing-09;
-  position: absolute;
-  bottom: 100%;
-  left: 0;
+@media (max-width: 480px) {
+  .container {
+    padding: layout.$spacing-05 layout.$spacing-03 10rem;
+  }
+
+  .content {
+    gap: layout.$spacing-05;
+    padding: layout.$spacing-03 0;
+  }
+
+  .welcomePanel {
+    min-height: 300px;
+    padding: layout.$spacing-05;
+    border-radius: 1rem;
+  }
+
+  .welcomeCopy {
+    padding: layout.$spacing-07 0;
+  }
+
+  .welcomeHighlights {
+    flex-direction: column;
+    gap: layout.$spacing-03;
+  }
+
+  .loginCard {
+    padding: layout.$spacing-05;
+    border-radius: 1rem;
+  }
 }
