@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { clearConfigErrors, configInternalStore, defineConfigSchema, getConfig, provide } from '@openmrs/esm-config';
 import { configSchema } from './config-schema';
 
-const moduleName = '@openmrs/esm-login-app';
+const moduleName = '@bwongo-digital-solutions/esm-login-app';
 
 describe('login config schema', () => {
   beforeEach(() => {

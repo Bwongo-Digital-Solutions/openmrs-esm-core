@@ -1,6 +1,6 @@
 {
-  "name": "@openmrs/esm-login-app",
-  "version": "11.0.0",
+  "name": "@bwongo-digital-solutions/esm-login-app",
+  "version": "11.0.0-eron.0",
   "license": "MPL-2.0",
   "description": "The login microfrontend for the OpenMRS SPA",
   "browser": "dist/openmrs-esm-login-app.js",
@@ -30,12 +30,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/openmrs/openmrs-esm-core.git"
+    "url": "git+https://github.com/Bwongo-Digital-Solutions/openmrs-esm-core.git"
   },
   "bugs": {
     "url": "https://openmrs.atlassian.net/jira/software/c/projects/O3/boards/37"
   },
-  "homepage": "https://github.com/openmrs/openmrs-esm-core#readme",
+  "homepage": "https://github.com/Bwongo-Digital-Solutions/openmrs-esm-core#readme",
   "publishConfig": {
     "access": "public"
   },
