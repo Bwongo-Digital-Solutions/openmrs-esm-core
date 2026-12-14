@@ -53,7 +53,7 @@ jobs:
 
   publish:
     name: Publish merged login app release
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/eron'
     needs: verify
     runs-on: ubuntu-latest
     permissions:
