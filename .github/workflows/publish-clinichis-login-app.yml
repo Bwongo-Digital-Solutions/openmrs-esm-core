@@ -51,7 +51,7 @@ jobs:
         run: yarn workspace @bwongo-digital-solutions/esm-login-app test
 
       - name: Lint login app
-        run: yarn workspace @bwongo-digital-solutions/esm-login-app lint
+        run: yarn eslint packages/apps/esm-login-app/src
 
       - name: Read current package version
         if: success() && github.event.action == 'closed' && github.event.pull_request.merged == true
