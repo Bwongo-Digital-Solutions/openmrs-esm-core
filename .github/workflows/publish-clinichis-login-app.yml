@@ -1,0 +1,125 @@
+name: Publish ClinicHIS Login App
+
+on:
+  pull_request:
+    branches: [eron]
+    paths:
+      - 'packages/apps/esm-login-app/**'
+      - '.github/workflows/publish-clinichis-login-app.yml'
+  push:
+    branches: [eron]
+    paths:
+      - 'packages/apps/esm-login-app/**'
+  workflow_dispatch:
+
+concurrency:
+  group: clinichis-login-app-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify login app
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Build login app
+        run: yarn workspace @bwongo-digital-solutions/esm-login-app build
+
+      - name: Type-check login app
+        run: yarn workspace @bwongo-digital-solutions/esm-login-app typescript
+
+      - name: Test login app
+        run: yarn workspace @bwongo-digital-solutions/esm-login-app test
+
+      - name: Lint login app
+        run: yarn workspace @bwongo-digital-solutions/esm-login-app lint
+
+  publish:
+    name: Publish merged login app release
+    if: github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js and npm registry
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: yarn
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Read current package version
+        id: package
+        working-directory: packages/apps/esm-login-app
+        run: |
+          echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Build login app
+        run: yarn workspace @bwongo-digital-solutions/esm-login-app build
+
+      - name: Check whether this version is already published
+        id: version
+        env:
+          PACKAGE_VERSION: ${{ steps.package.outputs.version }}
+        run: |
+          if npm view "@bwongo-digital-solutions/esm-login-app@${PACKAGE_VERSION}" version --registry=https://registry.npmjs.org >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Version ${PACKAGE_VERSION} already exists; a new eron prerelease will be generated."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "Version ${PACKAGE_VERSION} is not published yet."
+          fi
+
+      - name: Increment prerelease version when necessary
+        if: steps.version.outputs.exists == 'true'
+        working-directory: packages/apps/esm-login-app
+        run: npm version prerelease --preid=eron --no-git-tag-version
+
+      - name: Publish package to npm
+        working-directory: packages/apps/esm-login-app
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public --provenance --registry=https://registry.npmjs.org
+
+      - name: Commit generated package version
+        if: steps.version.outputs.exists == 'true'
+        env:
+          PACKAGE_VERSION: ${{ steps.package.outputs.version }}
+        run: |
+          VERSION=$(node -p "require('./packages/apps/esm-login-app/package.json').version")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add packages/apps/esm-login-app/package.json
+          git commit -m "chore(login-app): release ${VERSION} [skip ci]"
+          git push origin HEAD:eron
