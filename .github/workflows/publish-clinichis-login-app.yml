@@ -39,8 +39,8 @@ jobs:
       - name: Install dependencies
         run: yarn install --immutable
 
-      - name: Build login app
-        run: yarn workspace @bwongo-digital-solutions/esm-login-app build
+      - name: Build workspace packages and login app
+        run: yarn build --continue
 
       - name: Type-check login app
         run: yarn workspace @bwongo-digital-solutions/esm-login-app typescript
@@ -85,8 +85,8 @@ jobs:
         run: |
           echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
 
-      - name: Build login app
-        run: yarn workspace @bwongo-digital-solutions/esm-login-app build
+      - name: Build workspace packages and login app
+        run: yarn build --continue
 
       - name: Check whether this version is already published
         id: version
