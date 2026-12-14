@@ -59,7 +59,7 @@
 
 .needHelp {
   display: flex;
-  width: 23rem;
+  width: 100%;
 }
 
 .needHelpText {
@@ -81,17 +81,24 @@
   display: flex;
   justify-content: center;
   flex-direction: column;
-  align-items: center;
-  width: 18rem;
+  align-items: stretch;
+  width: 100%;
   gap: layout.$spacing-05;
 
-  :global(.cds--text-input) {
+  :global(.cds--text-input),
+  :global(.cds--password-input) {
+    box-sizing: border-box;
+    width: 100%;
     height: layout.$spacing-09;
     @extend .label01;
   }
 
-  :global(.cds--text-input__field-outer-wrapper) {
-    width: 18rem;
+  :global(.cds--text-input__field-outer-wrapper),
+  :global(.cds--text-input-wrapper),
+  :global(.cds--password-input-wrapper) {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
   }
 
   &:not(:last-child) {
@@ -101,11 +108,12 @@
 
 .continueButton {
   margin-top: layout.$spacing-06;
-  width: 18rem;
+  width: 100%;
+  max-width: 100%;
 }
 
 .backButtonDiv {
-  width: 23rem;
+  width: 100%;
   position: absolute;
   bottom: 100%;
   left: 0;
