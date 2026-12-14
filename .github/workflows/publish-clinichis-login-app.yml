@@ -3,29 +3,31 @@ name: Publish ClinicHIS Login App
 on:
   pull_request:
     branches: [eron]
+    types: [opened, synchronize, reopened, closed]
     paths:
       - 'packages/apps/esm-login-app/**'
       - '.github/workflows/publish-clinichis-login-app.yml'
-  push:
-    branches: [eron]
-    paths:
-      - 'packages/apps/esm-login-app/**'
-  workflow_dispatch:
 
 concurrency:
-  group: clinichis-login-app-publish-${{ github.ref }}
+  group: clinichis-login-app-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
-  verify:
-    name: Verify login app
+  verify-and-publish:
+    name: Verify and publish ClinicHIS login app
+    if: github.event.action != 'closed' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -43,7 +45,7 @@ jobs:
         run: yarn build --continue
 
       - name: Type-check login app
-        run: yarn workspace @bwongo-digital-solutions/esm-login-app typescript
+        run: yarn tsc --project packages/apps/esm-login-app/tsconfig.json
 
       - name: Test login app
         run: yarn workspace @bwongo-digital-solutions/esm-login-app test
@@ -51,44 +53,14 @@ jobs:
       - name: Lint login app
         run: yarn workspace @bwongo-digital-solutions/esm-login-app lint
 
-  publish:
-    name: Publish merged login app release
-    if: github.event_name == 'push' && github.ref == 'refs/heads/eron'
-    needs: verify
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      id-token: write
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Setup Node.js and npm registry
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          registry-url: https://registry.npmjs.org
-          cache: yarn
-
-      - name: Enable Corepack
-        run: corepack enable
-
-      - name: Install dependencies
-        run: yarn install --immutable
-
       - name: Read current package version
+        if: success() && github.event.action == 'closed' && github.event.pull_request.merged == true
         id: package
         working-directory: packages/apps/esm-login-app
-        run: |
-          echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
-
-      - name: Build workspace packages and login app
-        run: yarn build --continue
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
 
       - name: Check whether this version is already published
+        if: success() && github.event.action == 'closed' && github.event.pull_request.merged == true
         id: version
         env:
           PACKAGE_VERSION: ${{ steps.package.outputs.version }}
@@ -102,20 +74,19 @@ jobs:
           fi
 
       - name: Increment prerelease version when necessary
-        if: steps.version.outputs.exists == 'true'
+        if: success() && steps.version.outputs.exists == 'true'
         working-directory: packages/apps/esm-login-app
         run: npm version prerelease --preid=eron --no-git-tag-version
 
       - name: Publish package to npm
+        if: success() && github.event.action == 'closed' && github.event.pull_request.merged == true
         working-directory: packages/apps/esm-login-app
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish --access public --provenance --registry=https://registry.npmjs.org
 
       - name: Commit generated package version
-        if: steps.version.outputs.exists == 'true'
-        env:
-          PACKAGE_VERSION: ${{ steps.package.outputs.version }}
+        if: success() && steps.version.outputs.exists == 'true'
         run: |
           VERSION=$(node -p "require('./packages/apps/esm-login-app/package.json').version")
           git config user.name "github-actions[bot]"
